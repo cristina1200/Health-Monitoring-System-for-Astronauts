@@ -1,0 +1,14 @@
+# Render Blueprint (https://render.com/docs/blueprint-spec). This file must stay in the root of the repository.
+# One free web service: the API and the built interface run together on one address (the production build).
+services:
+  - type: web
+    name: orbital-health-console
+    runtime: node
+    plan: free
+    # Installs the dev tools too: the build needs Vite, and the start command needs tsx.
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
